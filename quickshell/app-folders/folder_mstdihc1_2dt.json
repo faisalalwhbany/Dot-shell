@@ -1,0 +1,33 @@
+{
+    "appLastUsed": {
+    },
+    "appUsageCounts": {
+    },
+    "closeOnLaunch": true,
+    "confirmBeforeDelete": true,
+    "customAccentColor": "#8ab4f8",
+    "customHue": 0,
+    "folderAccentColor": "#c8e6a0",
+    "folderAppIds": [
+        "org.gnome.Calculator",
+        "org.freedesktop.MalcontentControl",
+        "org.torproject.torbrowser-launcher.settings",
+        "qt5ct",
+        "qt6ct",
+        "org.gnome.Settings"
+    ],
+    "folderName": "تطبيقاتي",
+    "folderOpacity": 1,
+    "gradientSecondColor": "#563e5c",
+    "gridColumns": 4,
+    "iconSizeMode": 1,
+    "openOnSingleClick": true,
+    "reduceMotion": false,
+    "reverseOrder": false,
+    "showAppNamesInGrid": true,
+    "showCountBadgeCompact": true,
+    "showGenericNameTooltips": true,
+    "sortMode": 0,
+    "useCustomColor": false,
+    "useGradientBackground": false
+}

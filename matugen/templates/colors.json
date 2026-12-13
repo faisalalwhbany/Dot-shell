@@ -1,0 +1,84 @@
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import QtCore
+pragma Singleton
+
+QtObject {
+    id: themeManager
+
+    
+    property bool isDark: true
+
+
+   
+    property Settings themeSettings: Settings {
+        category: "ThemeState"
+        
+        property alias isDark: themeManager.isDark
+    }
+
+    // ===== دالة التبديل =====
+    function toggleTheme() {
+        isDark = !isDark
+         Quickshell.execDetached([
+            "gsettings", "set",
+            "org.gnome.desktop.interface",
+            "color-scheme",
+            isDark ? "prefer-dark" : "prefer-light"
+        ])
+       
+    }
+
+    // --- 1. الألوان الأساسية (Primary) ---
+    readonly property color m3_primary: isDark ? "{{colors.primary.dark.hex}}" : "{{colors.primary.light.hex}}"
+    readonly property color m3_onPrimary: isDark ? "{{colors.on_primary.dark.hex}}" : "{{colors.on_primary.light.hex}}"
+    readonly property color m3_primaryContainer: isDark ? "{{colors.primary_container.dark.hex}}" : "{{colors.primary_container.light.hex}}"
+    readonly property color m3_onPrimaryContainer: isDark ? "{{colors.on_primary_container.dark.hex}}" : "{{colors.on_primary_container.light.hex}}"
+    readonly property color m3_inversePrimary: isDark ? "{{colors.inverse_primary.dark.hex}}" : "{{colors.inverse_primary.light.hex}}"
+
+    // --- 2. الألوان الثانوية (Secondary) ---
+    readonly property color m3_secondary: isDark ? "{{colors.secondary.dark.hex}}" : "{{colors.secondary.light.hex}}"
+    readonly property color m3_onSecondary: isDark ? "{{colors.on_secondary.dark.hex}}" : "{{colors.on_secondary.light.hex}}"
+    readonly property color m3_secondaryContainer: isDark ? "{{colors.secondary_container.dark.hex}}" : "{{colors.secondary_container.light.hex}}"
+    readonly property color m3_onSecondaryContainer: isDark ? "{{colors.on_secondary_container.dark.hex}}" : "{{colors.on_secondary_container.light.hex}}"
+
+    // --- 3. الألوان الثالثة (Tertiary) ---
+    readonly property color m3_tertiary: isDark ? "{{colors.tertiary.dark.hex}}" : "{{colors.tertiary.light.hex}}"
+    readonly property color m3_onTertiary: isDark ? "{{colors.on_tertiary.dark.hex}}" : "{{colors.on_tertiary.light.hex}}"
+    readonly property color m3_tertiaryContainer: isDark ? "{{colors.tertiary_container.dark.hex}}" : "{{colors.tertiary_container.light.hex}}"
+    readonly property color m3_onTertiaryContainer: isDark ? "{{colors.on_tertiary_container.dark.hex}}" : "{{colors.on_tertiary_container.light.hex}}"
+
+    // --- 4. الأسطح والخلفيات (Surfaces & Background) ---
+    readonly property color m3_background: isDark ? "{{colors.background.dark.hex}}" : "{{colors.background.light.hex}}"
+    readonly property color m3_onBackground: isDark ? "{{colors.on_background.dark.hex}}" : "{{colors.on_background.light.hex}}"
+    readonly property color m3_surface: isDark ? "{{colors.surface.dark.hex}}" : "{{colors.surface.light.hex}}"
+    readonly property color m3_onSurface: isDark ? "{{colors.on_surface.dark.hex}}" : "{{colors.on_surface.light.hex}}"
+    readonly property color m3_surfaceVariant: isDark ? "{{colors.surface_variant.dark.hex}}" : "{{colors.surface_variant.light.hex}}"
+    readonly property color m3_onSurfaceVariant: isDark ? "{{colors.on_surface_variant.dark.hex}}" : "{{colors.on_surface_variant.light.hex}}"
+    readonly property color m3_inverseSurface: isDark ? "{{colors.inverse_surface.dark.hex}}" : "{{colors.inverse_surface.light.hex}}"
+    readonly property color m3_inverseOnSurface: isDark ? "{{colors.inverse_on_surface.dark.hex}}" : "{{colors.inverse_on_surface.light.hex}}"
+    
+    // --- 5. حاويات الأسطح (Surface Containers) ---
+    readonly property color m3_surfaceContainerLowest: isDark ? "{{colors.surface_container_lowest.dark.hex}}" : "{{colors.surface_container_lowest.light.hex}}"
+    readonly property color m3_surfaceContainerLow: isDark ? "{{colors.surface_container_low.dark.hex}}" : "{{colors.surface_container_low.light.hex}}"
+    readonly property color m3_surfaceContainer: isDark ? "{{colors.surface_container.dark.hex}}" : "{{colors.surface_container.light.hex}}"
+    readonly property color m3_surfaceContainerHigh: isDark ? "{{colors.surface_container_high.dark.hex}}" : "{{colors.surface_container_high.light.hex}}"
+    readonly property color m3_surfaceContainerHighest: isDark ? "{{colors.surface_container_highest.dark.hex}}" : "{{colors.surface_container_highest.light.hex}}"
+    readonly property color m3_surfaceBright: isDark ? "{{colors.surface_bright.dark.hex}}" : "{{colors.surface_bright.light.hex}}"
+    readonly property color m3_surfaceDim: isDark ? "{{colors.surface_dim.dark.hex}}" : "{{colors.surface_dim.light.hex}}"
+
+    // --- 6. الأخطاء (Error) ---
+    readonly property color m3_error: isDark ? "{{colors.error.dark.hex}}" : "{{colors.error.light.hex}}" 
+    readonly property color m3_onError: isDark ? "{{colors.on_error.dark.hex}}" : "{{colors.on_error.light.hex}}"
+    readonly property color m3_errorContainer: isDark ? "{{colors.error_container.dark.hex}}" : "{{colors.error_container.light.hex}}"
+    readonly property color m3_onErrorContainer: isDark ? "{{colors.on_error_container.dark.hex}}" : "{{colors.on_error_container.light.hex}}"
+
+    // --- 7. الخطوط والحدود (Outline) ---
+    readonly property color m3_outline: isDark ? "{{colors.outline.dark.hex}}" : "{{colors.outline.light.hex}}"
+    readonly property color m3_outlineVariant: isDark ? "{{colors.outline_variant.dark.hex}}" : "{{colors.outline_variant.light.hex}}"
+    
+    // --- 8. ألوان إضافية ---
+    readonly property color m3_scrim: isDark ? "{{colors.scrim.dark.hex}}" : "{{colors.scrim.light.hex}}"
+    readonly property color m3_shadow: isDark ? "{{colors.shadow.dark.hex}}" : "{{colors.shadow.light.hex}}"
+}

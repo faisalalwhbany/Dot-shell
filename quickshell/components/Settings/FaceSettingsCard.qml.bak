@@ -1,0 +1,362 @@
+// FaceSettingsCard.qml
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+import Quickshell
+import Quickshell.Io
+import qs.themes 1.0
+import qs.services
+import qs.modules
+
+ContentCard {
+    id: card
+
+    readonly property bool ar: Qt.locale().name.indexOf("ar") === 0
+    function tx(a, e) { return ar ? a : e }
+    cardTitle: L("فتح القفل بالوجه", "Face Unlock")
+
+    // عدّل المسار إن كان مجلد face في مكان آخر
+    property string faceDir: Quickshell.shellPath("components/lockscreen/face")
+
+    property bool faceOn: true
+    property real threshold: 0.45
+    property int frames: 3
+    property int timeoutSec: 5
+    property int retries: 3
+    property int enrolled: 0
+    property string device: ""
+    property bool modelsOk: false
+
+    property bool enrolling: false
+    property int enrollDone: 0
+    property int enrollTotal: 20
+    property string enrollError: ""
+    property string testState: ""      // "" | running | ok | fail
+    property bool armDelete: false
+
+    readonly property bool busy: enrolling || testState === "running"
+
+    function refresh() { getProc.running = false; getProc.running = true }
+    function setKey(k, v) {
+        setProc.command = [faceDir + "/qs-face-ctl", "set", k, String(v)]
+        setProc.running = false; setProc.running = true
+    }
+    function startEnroll(reset) {
+        enrollError = ""; enrollDone = 0; enrolling = true
+        enrollProc.command = [faceDir + "/qs-face-enroll"].concat(reset ? ["--reset"] : [])
+        enrollProc.running = true
+    }
+    function startTest() {
+        testState = "running"
+        testProc.running = false; testProc.running = true
+    }
+
+    Component.onCompleted: refresh()
+
+    // ----- العمليات -----
+    Process {
+        id: getProc
+        command: [card.faceDir + "/qs-face-ctl", "get"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const j = JSON.parse(this.text)
+                    card.faceOn = j.enabled
+                    card.threshold = j.threshold
+                    card.frames = j.frames
+                    card.timeoutSec = j.timeout
+                    card.retries = j.retries
+                    card.enrolled = j.enrolled
+                    card.device = j.device
+                    card.modelsOk = j.models_ok
+                    thrSlider.value = j.threshold
+                } catch (e) {}
+            }
+        }
+    }
+    Process { id: setProc; onExited: card.refresh() }
+    Process { id: delProc; command: [card.faceDir + "/qs-face-ctl", "delete"]; onExited: card.refresh() }
+    Process {
+        id: enrollProc
+        stdout: SplitParser {
+            onRead: line => {
+                const m = line.match(/^(\d+)\/(\d+)/)
+                if (m) { card.enrollDone = parseInt(m[1]); card.enrollTotal = parseInt(m[2]) }
+            }
+        }
+        stderr: SplitParser { onRead: line => { if (line.trim() !== "") card.enrollError = line.trim() } }
+        onExited: (code, status) => {
+            card.enrolling = false
+            if (code === 0) card.enrollError = ""
+            else if (card.enrollError === "") card.enrollError = card.L("فشل التسجيل", "Enrollment failed")
+            card.refresh()
+        }
+    }
+    Process {
+        id: testProc
+        command: [card.faceDir + "/qs-face-auth"]
+        onExited: (code, status) => {
+            card.testState = code === 0 ? "ok" : "fail"
+            testReset.restart()
+        }
+    }
+    Timer { id: testReset; interval: 4000; onTriggered: card.testState = "" }
+    Timer { id: armTimer; interval: 3000; onTriggered: card.armDelete = false }
+
+    // ----- مكونات داخلية -----
+    component ActionBtn: Rectangle {
+        id: ab
+        property string icon: ""
+        property string label: ""
+        property color tone: Theme.m3_primary
+        signal clicked()
+        Layout.fillWidth: true
+        height: 44; radius: abMouse.pressed ? 12 : 16
+        opacity: enabled ? 1.0 : 0.4
+        color: abMouse.containsMouse ? Qt.alpha(tone, 0.2) : Qt.alpha(tone, 0.1)
+        border.color: Qt.alpha(tone, abMouse.containsMouse ? 0.4 : 0.15); border.width: 1
+        scale: abMouse.pressed ? 0.96 : 1.0
+        Behavior on color  { ColorAnimation { duration: 150 } }
+        Behavior on radius { NumberAnimation { duration: 200; easing.type: Easing.OutBack } }
+        Behavior on scale  { NumberAnimation { duration: 200; easing.type: Easing.OutBack } }
+        RowLayout {
+            anchors.centerIn: parent; spacing: 8
+            Text { text: ab.icon; font.pixelSize: 16; color: ab.tone }
+            Text { text: ab.label; font.pixelSize: 12; font.weight: Font.Bold; color: Theme.m3_onSurface }
+        }
+        MouseArea {
+            id: abMouse; anchors.fill: parent; hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor; onClicked: ab.clicked()
+        }
+    }
+
+    component ChipRow: RowLayout {
+        id: chips
+        property var values: []
+        property var labels: []
+        property var current
+        signal picked(var v)
+        spacing: 8
+        Repeater {
+            model: chips.values.length
+            delegate: Rectangle {
+                required property int index
+                readonly property bool sel: chips.values[index] === chips.current
+                height: 36; implicitWidth: chipTxt.implicitWidth + 28
+                radius: sel ? 12 : 18
+                color: sel ? Theme.m3_secondaryContainer : Qt.alpha(Theme.m3_surfaceContainerHighest, 0.7)
+                border.color: sel ? Qt.alpha(Theme.m3_secondary, 0.4) : Qt.alpha(Theme.m3_outlineVariant, 0.4)
+                border.width: 1
+                Behavior on radius { NumberAnimation { duration: 220; easing.type: Easing.OutBack } }
+                Behavior on color  { ColorAnimation { duration: 150 } }
+                Text {
+                    id: chipTxt; anchors.centerIn: parent
+                    text: chips.labels[index]
+                    font.pixelSize: 12; font.weight: Font.Bold
+                    color: sel ? Theme.m3_onSecondaryContainer : Theme.m3_onSurface
+                }
+                MouseArea {
+                    anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                    onClicked: chips.picked(chips.values[index])
+                }
+            }
+        }
+    }
+
+    // ----- المحتوى -----
+    SwitchOption {
+        title: card.L("تفعيل فتح القفل بالوجه", "Enable face unlock")
+        description: card.L("كاميرا الأشعة تحت الحمراء مع بقاء كلمة المرور متاحة دائمًا",
+                            "IR camera; your password always remains available")
+        icon: "󰱬"
+        checked: card.faceOn
+        onToggled: function(v) { card.faceOn = v; card.setKey("enabled", v) }
+    }
+
+    // حالة التسجيل
+    Rectangle {
+        Layout.fillWidth: true; Layout.leftMargin: 4; Layout.rightMargin: 4
+        height: statusCol.implicitHeight + 32; radius: 20
+        color: Qt.alpha(card.enrolled > 0 ? Theme.m3_primaryContainer : Theme.m3_errorContainer, 0.35)
+        border.color: Qt.alpha(card.enrolled > 0 ? Theme.m3_primary : Theme.m3_error, 0.2); border.width: 1
+
+        ColumnLayout {
+            id: statusCol
+            anchors.left: parent.left; anchors.right: parent.right
+            anchors.top: parent.top; anchors.margins: 16; spacing: 10
+
+            RowLayout {
+                Layout.fillWidth: true; spacing: 14
+                Rectangle {
+                    width: 48; height: 48; radius: card.enrolling ? 24 : 16
+                    color: Qt.alpha(card.enrolled > 0 ? Theme.m3_primary : Theme.m3_error, 0.15)
+                    Behavior on radius { NumberAnimation { duration: 300; easing.type: Easing.OutBack } }
+                    Text {
+                        anchors.centerIn: parent
+                        text: card.enrolled > 0 ? "󰄬" : "󰀕"
+                        font.pixelSize: 22
+                        color: card.enrolled > 0 ? Theme.m3_primary : Theme.m3_error
+                    }
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true; spacing: 3
+                    Text {
+                        text: card.enrolled > 0
+                              ? card.L("الوجه مسجّل", "Face enrolled")
+                              : card.L("لا يوجد وجه مسجّل", "No face enrolled")
+                        font.pixelSize: 15; font.weight: Font.Black; color: Theme.m3_onSurface
+                    }
+                    Text {
+                        text: card.enrolled > 0
+                              ? card.enrolled + " " + card.L("عينة", "samples")
+                              : card.L("سجّل وجهك لتفعيل الفتح بالكاميرا", "Enroll your face to use camera unlock")
+                        font.pixelSize: 11; color: Qt.alpha(Theme.m3_onSurface, 0.6)
+                    }
+                    Text {
+                        text: card.device !== ""
+                              ? "󰄀  " + card.device.split("/").pop()
+                              : "󰀕  " + card.L("لم يُعثر على كاميرا IR — شغّل install.sh", "No IR camera found — run install.sh")
+                        font.pixelSize: 10; color: Qt.alpha(Theme.m3_onSurface, 0.5)
+                        elide: Text.ElideMiddle; Layout.fillWidth: true
+                    }
+                }
+            }
+
+            // شريط التقدم
+            Rectangle {
+                Layout.fillWidth: true; height: 8; radius: 4
+                visible: card.enrolling
+                color: Qt.alpha(Theme.m3_onSurface, 0.1)
+                Rectangle {
+                    height: parent.height; radius: 4
+                    width: parent.width * (card.enrollTotal > 0 ? card.enrollDone / card.enrollTotal : 0)
+                    color: Theme.m3_primary
+                    Behavior on width { NumberAnimation { duration: 200 } }
+                }
+            }
+            Text {
+                visible: card.enrolling
+                text: card.L("انظر إلى الكاميرا وحرّك رأسك قليلًا… ", "Look at the camera and move your head slightly… ")
+                      + card.enrollDone + "/" + card.enrollTotal
+                font.pixelSize: 11; font.weight: Font.Medium; color: Theme.m3_primary
+            }
+            Text {
+                visible: card.enrollError !== "" && !card.enrolling
+                text: card.enrollError
+                font.pixelSize: 11; color: Theme.m3_error
+                wrapMode: Text.WordWrap; Layout.fillWidth: true
+            }
+            Text {
+                visible: !card.modelsOk
+                text: card.L("ملفات النماذج ناقصة — شغّل face/install.sh", "Model files missing — run face/install.sh")
+                font.pixelSize: 11; color: Theme.m3_error
+            }
+        }
+    }
+
+    // أزرار الإجراءات
+    RowLayout {
+        Layout.fillWidth: true; Layout.leftMargin: 4; Layout.rightMargin: 4; spacing: 8
+
+        ActionBtn {
+            icon: card.enrolling ? "󰅖" : (card.enrolled > 0 ? "󰑐" : "󰐕")
+            label: card.enrolling ? card.L("إلغاء", "Cancel")
+                   : (card.enrolled > 0 ? card.L("إعادة التسجيل", "Re-enroll") : card.L("تسجيل الوجه", "Enroll face"))
+            tone: card.enrolling ? Theme.m3_error : Theme.m3_primary
+            enabled: card.modelsOk && card.device !== "" && (card.enrolling || !card.busy)
+            onClicked: {
+                if (card.enrolling) enrollProc.running = false
+                else card.startEnroll(card.enrolled > 0)
+            }
+        }
+        ActionBtn {
+            visible: card.enrolled > 0
+            icon: card.testState === "ok" ? "󰄬" : (card.testState === "fail" ? "󰅖" : "󰄀")
+            label: card.testState === "running" ? card.L("انظر للكاميرا…", "Look at camera…")
+                   : card.testState === "ok" ? card.L("تم التعرف", "Recognized")
+                   : card.testState === "fail" ? card.L("لم يُتعرّف", "Not recognized")
+                   : card.L("اختبار", "Test")
+            tone: card.testState === "ok" ? Theme.m3_primary
+                  : (card.testState === "fail" ? Theme.m3_error : Theme.m3_tertiary)
+            enabled: !card.busy
+            onClicked: card.startTest()
+        }
+        ActionBtn {
+            visible: card.enrolled > 0
+            icon: "󰀕"
+            label: card.armDelete ? card.L("اضغط للتأكيد", "Tap to confirm") : card.L("حذف", "Delete")
+            tone: Theme.m3_error
+            enabled: !card.busy
+            onClicked: {
+                if (card.armDelete) { card.armDelete = false; armTimer.stop(); delProc.running = true }
+                else { card.armDelete = true; armTimer.restart() }
+            }
+        }
+    }
+
+    // الحساسية
+    ColumnLayout {
+        Layout.fillWidth: true; Layout.leftMargin: 4; Layout.rightMargin: 4; spacing: 6
+
+        RowLayout {
+            Layout.fillWidth: true
+            Text { text: card.L("صرامة التعرف", "Match strictness"); font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.m3_onSurface; Layout.fillWidth: true }
+            Text { text: card.threshold.toFixed(2); font.pixelSize: 12; font.weight: Font.Black; color: Theme.m3_primary }
+        }
+        Slider {
+            id: thrSlider
+            Layout.fillWidth: true
+            from: 0.35; to: 0.60; stepSize: 0.01; value: 0.45
+            onPressedChanged: if (!pressed) { card.threshold = value; card.setKey("threshold", value.toFixed(2)) }
+            background: Rectangle {
+                x: thrSlider.leftPadding; y: thrSlider.topPadding + thrSlider.availableHeight / 2 - height / 2
+                width: thrSlider.availableWidth; height: 8; radius: 4
+                color: Qt.alpha(Theme.m3_onSurface, 0.12)
+                Rectangle { width: thrSlider.visualPosition * parent.width; height: parent.height; radius: 4; color: Theme.m3_primary }
+            }
+            handle: Rectangle {
+                x: thrSlider.leftPadding + thrSlider.visualPosition * (thrSlider.availableWidth - width)
+                y: thrSlider.topPadding + thrSlider.availableHeight / 2 - height / 2
+                width: thrSlider.pressed ? 6 : 8; height: 32; radius: 4
+                color: Theme.m3_primary
+                Behavior on width { NumberAnimation { duration: 150 } }
+            }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            Text { text: card.L("متساهل", "Lenient"); font.pixelSize: 10; color: Qt.alpha(Theme.m3_onSurface, 0.5) }
+            Item { Layout.fillWidth: true }
+            Text { text: card.L("صارم", "Strict"); font.pixelSize: 10; color: Qt.alpha(Theme.m3_onSurface, 0.5) }
+        }
+        Text {
+            visible: card.threshold < 0.40
+            text: card.L("تحذير: قيمة منخفضة تزيد احتمال قبول وجه شخص آخر.",
+                         "Warning: a low value raises the chance of accepting someone else's face.")
+            font.pixelSize: 11; color: Theme.m3_error
+            wrapMode: Text.WordWrap; Layout.fillWidth: true
+        }
+    }
+
+    // خيارات سريعة
+    ColumnLayout {
+        Layout.fillWidth: true; Layout.leftMargin: 4; Layout.rightMargin: 4; spacing: 8
+
+        Text { text: card.L("إطارات متتالية للتأكيد", "Consecutive frames to confirm"); font.pixelSize: 12; font.weight: Font.DemiBold; color: Qt.alpha(Theme.m3_onSurface, 0.7) }
+        ChipRow {
+            values: [2, 3, 4, 5]; labels: ["2", "3", "4", "5"]; current: card.frames
+            onPicked: v => { card.frames = v; card.setKey("frames", v) }
+        }
+
+        Text { text: card.L("مهلة المسح (ثوانٍ)", "Scan timeout (seconds)"); font.pixelSize: 12; font.weight: Font.DemiBold; color: Qt.alpha(Theme.m3_onSurface, 0.7); Layout.topMargin: 6 }
+        ChipRow {
+            values: [3, 5, 7, 10]; labels: ["3", "5", "7", "10"]; current: card.timeoutSec
+            onPicked: v => { card.timeoutSec = v; card.setKey("timeout", v) }
+        }
+
+        Text { text: card.L("محاولات إعادة المسح", "Rescan attempts"); font.pixelSize: 12; font.weight: Font.DemiBold; color: Qt.alpha(Theme.m3_onSurface, 0.7); Layout.topMargin: 6 }
+        ChipRow {
+            values: [0, 1, 3, 5]; labels: ["0", "1", "3", "5"]; current: card.retries
+            onPicked: v => { card.retries = v; card.setKey("retries", v) }
+        }
+    }
+}

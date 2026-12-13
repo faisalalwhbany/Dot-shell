@@ -1,0 +1,44 @@
+/* Matugen Unified Colors - Material You */
+
+
+
+
+
+/* ألوان النظام الرئيسية */
+@define-color primary #ffb68a;
+@define-color on_primary #522300;
+@define-color primary_container #6f3810;
+@define-color on_primary_container #ffdbc8;
+@define-color outline #9f8d84;
+
+/* ألوان الأسطح والخلفيات (بدرجات متعددة) */
+@define-color surface #1a120d;
+@define-color surface-variant #52443c;
+@define-color surface_container_low #221a15;
+@define-color surface_container #261e19;
+@define-color surface_container_high #312823;
+@define-color surface_container_highest #3d332d;
+@define-color on-surface #f0dfd7;
+@define-color on-surface-variant #d7c2b8;
+
+
+/* الألوان الثانوية */
+@define-color secondary #e5bfa9;
+@define-color on_secondary #432b1c;
+@define-color secondary_container #5c4131;
+@define-color on_secondary_container #ffdbc8;
+
+/* الألوان الثلاثية (Tertiary) - تعطي تنوعاً كبيراً */
+@define-color tertiary #cbc992;
+@define-color on_tertiary #323209;
+@define-color tertiary_container #49491e;
+@define-color on_tertiary_container #e8e5ac;
+
+/* ألوان الأخطاء والتنبيهات */
+@define-color error #ffb4ab;
+@define-color on_error #690005;
+
+/* الألوان الثابتة (Fixed) - لا تتغير بتغير السطوع كثيراً */
+@define-color primary_fixed #ffdbc8;
+@define-color secondary_fixed #ffdbc8;
+

@@ -1,0 +1,35 @@
+{
+    "activeCategory": "all",
+    "activeTab": "all",
+    "compactMode": true,
+    "favoriteApps": [
+    ],
+    "gridColumns": 8,
+    "isGridView": false,
+    "pinnedApps": [
+    ],
+    "recentApps": [
+        "com.github.wwmm.easyeffects",
+        "org.rncbc.qtractor",
+        "org.gnome.Calendar",
+        "cmake-gui",
+        "org.gnome.Tour",
+        "qvidcap",
+        "org.gnome.Weather",
+        "quickshell-settings",
+        "hyprpwcenter",
+        "nwg-look",
+        "org.telegram.desktop",
+        "org.gnome.Calculator",
+        "org.gnome.Settings",
+        "blueman-manager",
+        "stacer",
+        "org.gnome.Epiphany",
+        "org.gnome.Showtime",
+        "io.github.cleomenezesjr.aurea",
+        "org.gnome.Music"
+    ],
+    "showHiddenApps": false,
+    "showStats": true,
+    "sortMode": "category"
+}

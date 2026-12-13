@@ -1,0 +1,231 @@
+{
+    "currentAlignSide": "right",
+    "iconSize": 104,
+    "icons": [
+        {
+            "dateAdded": 0,
+            "isTrash": true,
+            "name": "سلة المهملات",
+            "x": 2436,
+            "y": 20
+        },
+        {
+            "colorHue": 0.5904722213745117,
+            "dateAdded": 1789072806374,
+            "exec": [
+            ],
+            "iconName": "folder",
+            "isFile": false,
+            "isFolder": true,
+            "name": "مجلد جديد",
+            "path": "/home/faisal/Desktop/مجلد جديد",
+            "x": 2436,
+            "y": 172
+        },
+        {
+            "colorHue": 0.5914722084999084,
+            "dateAdded": 1789072806374,
+            "exec": [
+            ],
+            "iconName": "image-x-generic",
+            "isFile": true,
+            "isFolder": false,
+            "name": "deer.jpg",
+            "path": "/home/faisal/Desktop/deer.jpg",
+            "x": 2436,
+            "y": 324
+        },
+        {
+            "colorHue": 0.5769444704055786,
+            "dateAdded": 1789072806374,
+            "exec": [
+            ],
+            "iconName": "image-x-generic",
+            "isFile": true,
+            "isFolder": false,
+            "name": "mountain-winter3.jpg",
+            "path": "/home/faisal/Desktop/mountain-winter3.jpg",
+            "x": 2436,
+            "y": 476
+        },
+        {
+            "colorHue": -1,
+            "dateAdded": 1789072806374,
+            "exec": [
+            ],
+            "iconName": "text-x-generic",
+            "isFile": true,
+            "isFolder": false,
+            "name": "ملف جديد.txt",
+            "path": "/home/faisal/Desktop/ملف جديد.txt",
+            "x": 2436,
+            "y": 628
+        },
+        {
+            "apps": [
+                {
+                    "addedAt": 1786309383234,
+                    "appId": "org.gnome.Console",
+                    "exec": [
+                        "kgx"
+                    ],
+                    "iconName": "org.gnome.Console",
+                    "name": "كونسول",
+                    "runInTerminal": false
+                },
+                {
+                    "addedAt": 1786309384926,
+                    "appId": "kitty",
+                    "exec": [
+                        "kitty"
+                    ],
+                    "iconName": "kitty",
+                    "name": "kitty",
+                    "runInTerminal": false
+                },
+                {
+                    "addedAt": 1786309386033,
+                    "appId": "mpv",
+                    "exec": [
+                        "mpv",
+                        "--player-operation-mode=pseudo-gui",
+                        "--"
+                    ],
+                    "iconName": "mpv",
+                    "name": "مشغل وسائط mpv",
+                    "runInTerminal": false
+                },
+                {
+                    "addedAt": 1786309387540,
+                    "appId": "brave-browser",
+                    "exec": [
+                        "brave"
+                    ],
+                    "iconName": "brave-desktop",
+                    "name": "Brave",
+                    "runInTerminal": false
+                },
+                {
+                    "addedAt": 1786309388967,
+                    "appId": "org.gnome.Calendar",
+                    "exec": [
+                        "gnome-calendar"
+                    ],
+                    "iconName": "org.gnome.Calendar",
+                    "name": "التقويم",
+                    "runInTerminal": false
+                },
+                {
+                    "addedAt": 1786566770609,
+                    "appId": "org.kde.dolphin",
+                    "exec": [
+                        "/usr/bin/flatpak",
+                        "run",
+                        "--branch=stable",
+                        "--arch=x86_64",
+                        "--command=dolphin",
+                        "--file-forwarding",
+                        "org.kde.dolphin",
+                        "@@u",
+                        "@@"
+                    ],
+                    "iconName": "org.kde.dolphin",
+                    "name": "دولفين",
+                    "runInTerminal": false
+                }
+            ],
+            "colorHue": 0.15,
+            "colorMode": "solid",
+            "customSize": 133.91952042327017,
+            "dateAdded": 1786309383234,
+            "folderShape": "cookie9Sided",
+            "iconName": "folder",
+            "isAppFolder": true,
+            "name": "مجلد تطبيقات",
+            "sizeMode": "manual",
+            "x": 2439.48828125,
+            "y": 783.16796875
+        },
+        {
+            "apps": [
+                {
+                    "addedAt": 1788038187060,
+                    "appId": "gnome-system-monitor-kde",
+                    "exec": [
+                        "gnome-system-monitor"
+                    ],
+                    "iconName": "org.gnome.SystemMonitor",
+                    "name": "مراقب نظام جنوم",
+                    "runInTerminal": false
+                },
+                {
+                    "addedAt": 1788038189189,
+                    "appId": "org.torproject.torbrowser-launcher",
+                    "exec": [
+                        "/usr/bin/flatpak",
+                        "run",
+                        "--branch=stable",
+                        "--arch=x86_64",
+                        "--command=torbrowser-launcher",
+                        "--file-forwarding",
+                        "org.torproject.torbrowser-launcher",
+                        "@@u",
+                        "@@"
+                    ],
+                    "iconName": "org.torproject.torbrowser-launcher",
+                    "name": "متصفح تور",
+                    "runInTerminal": false
+                },
+                {
+                    "addedAt": 1788038192621,
+                    "appId": "org.gnome.Nautilus",
+                    "exec": [
+                        "nautilus",
+                        "--new-window"
+                    ],
+                    "iconName": "org.gnome.Nautilus",
+                    "name": "الملفات",
+                    "runInTerminal": false
+                },
+                {
+                    "addedAt": 1788038193996,
+                    "appId": "nwg-look",
+                    "exec": [
+                        "nwg-look"
+                    ],
+                    "iconName": "nwg-look",
+                    "name": "GTK Settings",
+                    "runInTerminal": false
+                }
+            ],
+            "colorHue": 0.5904722213745117,
+            "dateAdded": 1788038187060,
+            "folderShape": "cookie12Sided",
+            "iconName": "folder",
+            "isAppFolder": true,
+            "name": "مجلد تطبيقات 2",
+            "x": 2436,
+            "y": 932
+        },
+        {
+            "appId": "org.gnome.Weather",
+            "colorHue": 0.3333333432674408,
+            "dateAdded": 1795206343019,
+            "exec": [
+                "gapplication",
+                "launch",
+                "org.gnome.Weather"
+            ],
+            "iconName": "org.gnome.Weather",
+            "iconSource": "",
+            "isFile": false,
+            "isFolder": false,
+            "name": "الطقس",
+            "path": "",
+            "runInTerminal": false,
+            "x": 2439.4921875,
+            "y": 1086.9453125
+        }
+    ],
+    "showOnAllScreens": true
+}

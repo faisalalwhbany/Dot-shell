@@ -1,0 +1,27 @@
+{
+    "appLastUsed": {
+    },
+    "appUsageCounts": {
+    },
+    "closeOnLaunch": true,
+    "confirmBeforeDelete": true,
+    "customAccentColor": "#8ab4f8",
+    "customHue": 0,
+    "folderAccentColor": "#93000a",
+    "folderAppIds": [
+    ],
+    "folderName": "تطبيقاتي",
+    "folderOpacity": 1,
+    "gradientSecondColor": "#563e5c",
+    "gridColumns": 4,
+    "iconSizeMode": 1,
+    "openOnSingleClick": true,
+    "reduceMotion": false,
+    "reverseOrder": false,
+    "showAppNamesInGrid": true,
+    "showCountBadgeCompact": true,
+    "showGenericNameTooltips": true,
+    "sortMode": 0,
+    "useCustomColor": false,
+    "useGradientBackground": false
+}

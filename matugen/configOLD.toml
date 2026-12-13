@@ -1,0 +1,27 @@
+[config]
+# يفضل اختيار الوضع المظلم دائماً ليتناسب مع تصميمنا السابق
+#default_mode = "dark"
+
+[templates.faisalDark]
+input_path = './templates/colorsDark.json'
+output_path = '~/.config/quickshell/themes/colorsDark.json'
+
+[templates.faisalLight]
+input_path = './templates/colorsLight.json'
+output_path = '~/.config/quickshell/themes/colorsLight.json'
+
+[templates.colors]
+input_path = "~/.config/matugen/templates/colors.css"
+output_path = "~/.config/matugen/colors.css"
+
+
+[templates.matugen]
+input_path = "~/.config/matugen/templates/matugen-colors.css"
+output_path = "~/.config/matugen/output/matugen-colors.css"
+
+
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/hyprland-colors.conf'
+output_path = '~/.config/hypr/modules/colors.conf'
+post_hook = 'hyprctl reload'
+

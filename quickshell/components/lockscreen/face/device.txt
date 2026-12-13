@@ -1,0 +1,1 @@
+/dev/v4l/by-path/pci-0000:00:14.0-usbv2-0:8:1.2-video-index0

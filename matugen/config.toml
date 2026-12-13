@@ -1,0 +1,76 @@
+[config]
+# يفضل اختيار الوضع المظلم دائماً ليتناسب مع تصميمنا السابق
+#default_mode = "dark"
+
+[templates.faisalDark]
+input_path = './templates/colorsDark.json'
+output_path = '~/.config/quickshell/themes/colorsDark.json'
+
+[templates.faisalLight]
+input_path = './templates/colorsLight.json'
+output_path = '~/.config/quickshell/themes/colorsLight.json'
+
+[templates.colors]
+input_path = "~/.config/matugen/templates/colors.css"
+output_path = "~/.config/matugen/colors.css"
+
+#[templates.faisal]
+#input_path = './templates/colors.json'
+#output_path = '~/.config/quickshell/themes/Theme.qml'
+
+
+[templates.matugen]
+input_path = "~/.config/matugen/templates/matugen-colors.css"
+output_path = "~/.config/matugen/output/matugen-colors.css"
+
+
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/hyprland-colors.lua'
+output_path = '~/.config/hypr/modules/colors.lua'
+post_hook = 'hyprctl reload'
+
+#[templates.rofi]
+#input_path = '~/.config/matugen/templates/rofi-colors.rasi'
+#output_path = '~/.config/matugen/rofi-out-colors.rasi'
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty-colors.conf'
+output_path = '~/.config/kitty/colors.conf'
+
+#[templates.gtk3]
+#input_path = '~/.config/matugen/templates/gtk-colors.conf'
+#output_path = '~/.config/gtk-3.0/colors.css'
+#post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-{{mode}}'
+
+#[templates.gtk4]
+#input_path = '~/.config/matugen/templates/gtk-colors.conf'
+#output_path = '~/.config/gtk-4.0/colors.css'
+
+[templates.gtk3]
+input_path = '~/.config/matugen/templates/gtk-3.0/gtk.css'
+output_path = '~/.config/gtk-3.0/gtk.css'
+
+[templates.gtk4]
+input_path = '~/.config/matugen/templates/gtk-4.0/gtk.css'
+output_path = '~/.config/gtk-4.0/gtk.css'
+
+[templates.qt5ct]
+input_path='~/.config/matugen/templates/qtct-colors.conf'
+output_path='~/.config/qt5ct/qt5ct.conf'
+
+[templates.qt6ct]
+input_path='~/.config/matugen/templates/qtct-colors.conf'
+output_path='~/.config/qt6ct/qt6ct.conf'
+
+#[templates.cava]
+#input_path = '~/.config/matugen/templates/cava-colors.ini'
+#output_path = '~/.config/cava/themes/faisal'
+#post_hook = "pkill -x cava || true"
+
+[templates.btop]
+input_path = '~/.config/matugen/templates/btop.theme'
+output_path = '~/.config/btop/themes/matugen.theme'
+
+#[templates.wlogout]
+#input_path = '~/.config/matugen/templates/wl-colors.css'
+#output_path = '~/.config/wlogout/colors.css'

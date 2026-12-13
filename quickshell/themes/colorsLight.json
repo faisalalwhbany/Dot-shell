@@ -1,0 +1,104 @@
+{
+  "_comment": "Material Colors generated with Matugen light"
+
+  , "background": "#f6fafe"
+
+  , "error": "#ba1a1a"
+
+  , "error_container": "#ffdad6"
+
+  , "inverse_on_surface": "#edf1f5"
+
+  , "inverse_primary": "#8ccff0"
+
+  , "inverse_surface": "#2c3134"
+
+  , "on_background": "#171c1f"
+
+  , "on_error": "#ffffff"
+
+  , "on_error_container": "#410002"
+
+  , "on_primary": "#ffffff"
+
+  , "on_primary_container": "#001f2a"
+
+  , "on_primary_fixed": "#001f2a"
+
+  , "on_primary_fixed_variant": "#004d65"
+
+  , "on_secondary": "#ffffff"
+
+  , "on_secondary_container": "#081e27"
+
+  , "on_secondary_fixed": "#081e27"
+
+  , "on_secondary_fixed_variant": "#364954"
+
+  , "on_surface": "#171c1f"
+
+  , "on_surface_variant": "#40484c"
+
+  , "on_tertiary": "#ffffff"
+
+  , "on_tertiary_container": "#1a1836"
+
+  , "on_tertiary_fixed": "#1a1836"
+
+  , "on_tertiary_fixed_variant": "#464364"
+
+  , "outline": "#70787d"
+
+  , "outline_variant": "#c0c8cd"
+
+  , "primary": "#156683"
+
+  , "primary_container": "#bfe8ff"
+
+  , "primary_fixed": "#bfe8ff"
+
+  , "primary_fixed_dim": "#8ccff0"
+
+  , "scrim": "#000000"
+
+  , "secondary": "#4d616c"
+
+  , "secondary_container": "#d0e6f3"
+
+  , "secondary_fixed": "#d0e6f3"
+
+  , "secondary_fixed_dim": "#b4cad6"
+
+  , "shadow": "#000000"
+
+  , "source_color": "#718f9f"
+
+  , "surface": "#f6fafe"
+
+  , "surface_bright": "#f6fafe"
+
+  , "surface_container": "#eaeef2"
+
+  , "surface_container_high": "#e4e9ec"
+
+  , "surface_container_highest": "#dfe3e7"
+
+  , "surface_container_low": "#f0f4f8"
+
+  , "surface_container_lowest": "#ffffff"
+
+  , "surface_dim": "#d6dade"
+
+  , "surface_tint": "#156683"
+
+  , "surface_variant": "#dce3e9"
+
+  , "tertiary": "#5e5a7d"
+
+  , "tertiary_container": "#e4dfff"
+
+  , "tertiary_fixed": "#e4dfff"
+
+  , "tertiary_fixed_dim": "#c7c2ea"
+
+}

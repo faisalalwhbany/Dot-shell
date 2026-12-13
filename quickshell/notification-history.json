@@ -1,0 +1,432 @@
+{
+  "version": 2,
+  "dndMode": "off",
+  "mutedApps": {},
+  "cooldownEnabled": true,
+  "snoozed": [],
+  "scheduleEnabled": false,
+  "scheduleStart": "23:00",
+  "scheduleEnd": "06:00",
+  "history": [
+    {
+      "historyId": "hist.1795290134330_3084",
+      "id": "local.battery.low",
+      "appName": "البطارية",
+      "appIcon": "battery-caution-symbolic",
+      "summary": "البطارية منخفضة",
+      "body": "13% — يُفضّل توصيل الشاحن",
+      "receivedAt": 1795290134330,
+      "isDismissed": false
+    },
+    {
+      "historyId": "hist.1795290132066_5697",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795290132066,
+      "isDismissed": false
+    },
+    {
+      "historyId": "hist.1795209289088_2366",
+      "id": "local.battery.low",
+      "appName": "البطارية",
+      "appIcon": "battery-caution-symbolic",
+      "summary": "البطارية منخفضة",
+      "body": "19% — يُفضّل توصيل الشاحن",
+      "receivedAt": 1795209289088,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795203026522_8368",
+      "id": "notif.1",
+      "appName": "Bluetooth",
+      "appIcon": "",
+      "summary": "Logi POP Mouse",
+      "body": "متّصل",
+      "receivedAt": 1795203026522,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795135298614_9444",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795135298614,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795119780291_9756",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795119780291,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795119732096_9057",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795119732096,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795117477748_323",
+      "id": "notif.4",
+      "appName": "notify-send",
+      "appIcon": "",
+      "summary": "󰍹 الشاشات",
+      "body": "تم حفظ إعدادات DP-1",
+      "receivedAt": 1795117477748,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795117475278_7381",
+      "id": "notif.3",
+      "appName": "notify-send",
+      "appIcon": "",
+      "summary": "󰍹 الشاشات",
+      "body": "تم حفظ إعدادات DP-1",
+      "receivedAt": 1795117475278,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795117472870_3034",
+      "id": "notif.2",
+      "appName": "notify-send",
+      "appIcon": "",
+      "summary": "󰍹 الشاشات",
+      "body": "تم حفظ إعدادات DP-1",
+      "receivedAt": 1795117472870,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795117303678_9158",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795117303678,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795080606688_9527",
+      "id": "notif.2",
+      "appName": "notify-send",
+      "appIcon": "",
+      "summary": "󰍹 الشاشات",
+      "body": "تم حفظ إعدادات DP-3",
+      "receivedAt": 1795080606688,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795080544367_6250",
+      "id": "notif.1",
+      "appName": "notify-send",
+      "appIcon": "",
+      "summary": "󰍹 الشاشات",
+      "body": "تم حفظ إعدادات DP-3",
+      "receivedAt": 1795080544367,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795080481876_5546",
+      "id": "local.battery.low",
+      "appName": "البطارية",
+      "appIcon": "battery-caution-symbolic",
+      "summary": "البطارية منخفضة",
+      "body": "17% — يُفضّل توصيل الشاحن",
+      "receivedAt": 1795080481876,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795039197112_1078",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795039197112,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795039144231_2715",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795039144231,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795038985089_5769",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795038985089,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795038842580_5043",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795038842580,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795038798588_4420",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795038798588,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795038428768_2971",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795038428768,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795038136384_7963",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795038136384,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795037647220_3658",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795037647220,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795036830424_2150",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795036830424,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795036436950_7430",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795036436950,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795036340259_2954",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795036340259,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795036200552_1335",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795036200552,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795035937982_9671",
+      "id": "notif.3",
+      "appName": "Bluetooth",
+      "appIcon": "",
+      "summary": "Logi POP Mouse",
+      "body": "متّصل — البطارية 100%",
+      "receivedAt": 1795035937982,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795035893472_4970",
+      "id": "notif.2",
+      "appName": "Bluetooth",
+      "appIcon": "",
+      "summary": "Logi POP Mouse",
+      "body": "انقطع الاتصال",
+      "receivedAt": 1795035893472,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795035507608_662",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795035507608,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795035331387_6446",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795035331387,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795035296959_5224",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795035296959,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795035236918_1590",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795035236918,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795034876409_7422",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795034876409,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795034772705_8991",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795034772705,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795034190826_9263",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795034190826,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1795032496122_4901",
+      "id": "notif.1",
+      "appName": "Package Manager",
+      "appIcon": "",
+      "summary": "󰚰  1 تحديث متاح",
+      "body": "AUR: 1 تحديث",
+      "receivedAt": 1795032496122,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1794952343704_4138",
+      "id": "notif.2",
+      "appName": "Bluetooth",
+      "appIcon": "",
+      "summary": "Logi POP Mouse",
+      "body": "متّصل — البطارية 100%",
+      "receivedAt": 1794952343704,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1794952338435_4886",
+      "id": "notif.1",
+      "appName": "Bluetooth",
+      "appIcon": "",
+      "summary": "Logi POP Mouse",
+      "body": "انقطع الاتصال",
+      "receivedAt": 1794952338435,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1794948805134_7524",
+      "id": "notif.2",
+      "appName": "satty",
+      "appIcon": "",
+      "summary": "Satty",
+      "body": "Copied to clipboard.",
+      "receivedAt": 1794948805134,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1794948760549_3111",
+      "id": "notif.1",
+      "appName": "Screen Studio",
+      "appIcon": "",
+      "summary": "تم النسخ إلى الحافظة 📋",
+      "body": "الصورة جاهزة للصق مباشرة",
+      "receivedAt": 1794948760549,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1794947801063_7484",
+      "id": "notif.1",
+      "appName": "notify-send",
+      "appIcon": "",
+      "summary": "test",
+      "body": "",
+      "receivedAt": 1794947801063,
+      "isDismissed": true
+    },
+    {
+      "historyId": "hist.1794947618119_8396",
+      "id": "notif.1",
+      "appName": "notify-send",
+      "appIcon": "",
+      "summary": "test",
+      "body": "",
+      "receivedAt": 1794947618119,
+      "isDismissed": true
+    }
+  ]
+}
